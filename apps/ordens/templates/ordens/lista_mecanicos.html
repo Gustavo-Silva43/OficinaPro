@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Mecânicos{% endblock %}
+{% block page_title %}Mecânicos{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-end mb-3">
+  <a href="{% url 'novo_mecanico' %}" class="btn btn-orange btn-sm">
+    <i class="bi bi-plus-lg me-1"></i>Novo Mecânico
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-oficina mb-0">
+        <thead>
+          <tr>
+            <th>#</th><th>Nome</th><th>Especialidade</th>
+            <th class="text-end">Valor/Hora</th><th>Status</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for m in mecanicos %}
+          <tr>
+            <td class="text-muted">{{ m.pk }}</td>
+            <td><strong>{{ m.nome }}</strong></td>
+            <td>{{ m.especialidade|default:"—" }}</td>
+            <td class="text-end">R$ {{ m.valor_hora|floatformat:2 }}</td>
+            <td>
+              {% if m.ativo %}
+                <span class="badge-status status-concluido">Ativo</span>
+              {% else %}
+                <span class="badge-status status-cancelado">Inativo</span>
+              {% endif %}
+            </td>
+            <td class="text-center">
+              <a href="{% url 'editar_mecanico' m.pk %}" class="btn btn-sm btn-primary-of">
+                <i class="bi bi-pencil"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-5">
+              <i class="bi bi-person-badge fs-2 d-block mb-2"></i>
+              Nenhum mecânico cadastrado.
+              <a href="{% url 'novo_mecanico' %}">Cadastrar agora</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

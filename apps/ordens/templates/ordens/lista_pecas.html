@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Peças{% endblock %}
+{% block page_title %}Peças{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-end mb-3">
+  <a href="{% url 'nova_peca' %}" class="btn btn-orange btn-sm">
+    <i class="bi bi-plus-lg me-1"></i>Nova Peça
+  </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-oficina mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Descrição</th>
+            <th>Código</th>
+            <th>Fornecedor</th>
+            <th class="text-end">Valor Unit.</th>
+            <th class="text-end">Estoque</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pecas %}
+          <tr>
+            <td class="text-muted">{{ p.pk }}</td>
+            <td><strong>{{ p.descricao }}</strong></td>
+            <td>{{ p.codigo|default:"—" }}</td>
+            <td>{{ p.fornecedor|default:"—" }}</td>
+            <td class="text-end">R$ {{ p.valor_unitario|floatformat:2 }}</td>
+            <td class="text-end">
+              {% if p.estoque <= 0 %}
+                <span class="badge bg-danger">{{ p.estoque }}</span>
+              {% elif p.estoque <= 5 %}
+                <span class="badge bg-warning text-dark">{{ p.estoque }}</span>
+              {% else %}
+                <span class="badge bg-success">{{ p.estoque }}</span>
+              {% endif %}
+            </td>
+            <td class="text-center">
+              <a href="{% url 'editar_peca' p.pk %}" class="btn btn-sm btn-primary-of">
+                <i class="bi bi-pencil"></i>
+              </a>
+              <a href="{% url 'excluir_peca' p.pk %}" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="text-center text-muted py-5">
+              <i class="bi bi-gear fs-2 d-block mb-2"></i>
+              Nenhuma peça cadastrada.
+              <a href="{% url 'nova_peca' %}">Cadastrar agora</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
